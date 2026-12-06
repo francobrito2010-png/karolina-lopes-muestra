@@ -134,7 +134,7 @@ window.KL = {
 
   /* Curso Pestanas Elite (fonte: Fresha + legendas do Instagram) */
   course: {
-    hours: "8",                // Fresha: "8 h"  // CONFIRMAR (posts falam de "dois dias intensivos")
+    days: "2",                 // posts e mensagens de alunas: "dois dias intensivos" / "2 dias"; Fresha diz "8 h"  // CONFIRMAR
     klarna: 3,                 // pagamento em até 3x com Klarna (post de 25 fev 2026)
     students: "300"            // bio do Instagram: "+300 alunas formadas na Europa"
   },
@@ -146,6 +146,32 @@ window.KL = {
     ["alunas-5", "Dois dias intensivos de formação", "Two intensive training days", "Dos días intensivos de formación"],
     ["alunas-6", "Mais duas profissionais Pestanas Elite", "Two more Pestanas Elite professionals", "Dos profesionales Pestanas Elite más"],
     ["alunas-feedback", "Resultado real, alunas preparadas", "Real results, prepared students", "Resultado real, alumnas preparadas"]
+  ],
+
+  /* Trabalhos feitos pelas alunas (carrossel "Veja alguns resultados das alunas", Instagram 17 jul 2026) */
+  works: [
+    ["trabalho-8", "Antes e depois · trabalho de aluna", "Before and after · student work", "Antes y después · trabajo de alumna", "ba"],
+    ["trabalho-1", "Trabalho de aluna Pestanas Elite", "Pestanas Elite student work", "Trabajo de alumna Pestanas Elite"],
+    ["trabalho-2", "Trabalho de aluna Pestanas Elite", "Pestanas Elite student work", "Trabajo de alumna Pestanas Elite"],
+    ["trabalho-4", "Trabalho de aluna Pestanas Elite", "Pestanas Elite student work", "Trabajo de alumna Pestanas Elite"],
+    ["trabalho-3", "Trabalho de aluna Pestanas Elite", "Pestanas Elite student work", "Trabajo de alumna Pestanas Elite"],
+    ["trabalho-6", "Trabalho de aluna Pestanas Elite", "Pestanas Elite student work", "Trabajo de alumna Pestanas Elite"],
+    ["trabalho-5", "Trabalho de aluna Pestanas Elite", "Pestanas Elite student work", "Trabajo de alumna Pestanas Elite"],
+  ],
+  /* Mensagens reais de alunas (mesmo carrossel, slides "Feedback's das alunas"). Excertos sem alterar, sem nomes. */
+  studentQuotes: [
+    "A sua forma de ensinar fez toda a diferença no meu percurso. […] Sem dúvida que foi um investimento que valeu muito a pena.",
+    "Desde o primeiro contacto senti que era contigo que queria fazer a formação, e hoje tenho a certeza de que fiz a escolha certa.",
+    "Foram 2 dias de muito conhecimento mas fizeste com que o digerisse de uma forma leve e fácil, adorei a formação e adorei a tua forma de explicar.",
+    "Sempre tive muito medo de começar, agora que comecei não quero mais parar.",
+    "É uma formadora maravilhosa, com uma paciência incrível, ensina com tanto cuidado, dedicação e delicadeza que torna tudo mais fácil de aprender.",
+    "E eu tenho novidades também, vou finalmente deixar de atender em casa e vou para uma loja 🥹❤️"
+  ],
+  /* Série gratuita "Posicionamento" no Instagram (nov.–dez. 2026) */
+  series: [
+    { img: "serie-1", url: "https://www.instagram.com/p/DgP3HmmDUk0/" },
+    { img: "serie-2", url: "https://www.instagram.com/p/DgXUVgWDcZ6/" },
+    { img: "serie-3", url: "https://www.instagram.com/p/DgcvNAIDbu4/" }
   ],
 
   /* Galeria do espaço: [img, pt, en, es] (Fresha + Instagram) */

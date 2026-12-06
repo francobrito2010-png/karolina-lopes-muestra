@@ -32,7 +32,7 @@
     $$(".js-book").forEach(function (a) { a.href = D.booking[lang]; });
     $$(".js-wa").forEach(function (a) { a.href = wa(t(a.getAttribute("data-wa") || "waGeneral")); });
     $("#burger").setAttribute("aria-label", $("#drawer").hidden ? t("menuOpen") : t("menuClose"));
-    renderRatings(); renderTabs(); renderPanel(); renderGallery(); renderAlumni(); renderLove(); renderHours();
+    renderRatings(); renderTabs(); renderPanel(); renderGallery(); renderAlumni(); renderWorks(); renderTQ(); renderSeries(); renderLove(); renderHours();
   }
   $$(".lang button").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -47,7 +47,7 @@
   function renderRatings() {
     $("#ratings").innerHTML = D.ratings.map(function (r) {
       return '<li><a href="' + esc(r.url) + '"' + EXT + '><strong>' + score(r) + '<small>★</small></strong><span>' + esc(r.src) + ' · ' + r.count + ' ' + t("reviews") + '</span></a></li>';
-    }).join("") + '<li><a href="#curso"><strong>+300</strong><span>' + esc(t("cf1")) + '</span></a></li>';
+    }).join("") + '<li><a href="#formacao"><strong>+300</strong><span>' + esc(t("cf1")) + '</span></a></li>';
   }
 
   /* ---------- Serviços (separadores) ---------- */
@@ -184,6 +184,28 @@
     $("#lb").hidden = true; document.body.classList.remove("no-scroll"); if (lastFocus) lastFocus.focus({ preventScroll: true });
     if (fromBack !== true && history.state && history.state.lb) history.back();
   }
+  /* ---------- Academy: trabalhos, mensagens de alunas, série ---------- */
+  function renderWorks() {
+    $("#works").innerHTML = D.works.map(function (g, i) {
+      var ba = g[4] === "ba";
+      return '<figure class="work' + (ba ? ' work--ba' : '') + '"><button type="button" data-i="' + i + '"><img src="img/' + g[0] + '.webp" alt="' + esc(capOf(g)) + '" loading="lazy" width="307" height="' + (ba ? 372 : 170) + '" draggable="false">' +
+        (ba ? '<span class="work__tag">' + esc(t("workBA")) + '</span>' : '') + '</button></figure>';
+    }).join("");
+  }
+  function renderTQ() {
+    $("#tqWall").innerHTML = D.studentQuotes.map(function (q) {
+      return '<figure class="tqcard"><span class="mark" aria-hidden="true">“</span><blockquote lang="pt">' + esc(q) + '</blockquote><figcaption><span class="tqcard__av" aria-hidden="true">✦</span>' + esc(t("tqBy")) + '</figcaption></figure>';
+    }).join("");
+  }
+  function renderSeries() {
+    $("#series").innerHTML = D.series.map(function (s, i) {
+      return '<a class="scard" href="' + esc(s.url) + '"' + EXT + '><span class="scard__img"><img src="img/' + s.img + '.webp" alt="' + esc(t("s" + (i + 1))) + '" loading="lazy" width="640" height="800" draggable="false"></span>' +
+        '<span class="scard__b"><small>' + esc(t("sPart")) + ' ' + (i + 1) + '</small><b>' + esc(t("s" + (i + 1))) + '</b><em>' + esc(t("sOpen")) + ' →</em></span></a>';
+    }).join("");
+  }
+  $("#works").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-i]"); if (!b) return; openLb(+b.getAttribute("data-i"), listOf(D.works));
+  });
   $("#gallery").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-i]"); if (!b || dragMoved) return; openLb(+b.getAttribute("data-i"), listOf(D.gallery));
   });
@@ -200,7 +222,7 @@
     if (tx == null) return; var dx = e.changedTouches[0].clientX - tx; tx = null;
     if (Math.abs(dx) > 50) showLb(gi + (dx < 0 ? 1 : -1));
   });
-  ["#gallery", "#alumni", "#loveWall"].forEach(function (sel) { // arrastar com o rato
+  ["#gallery", "#alumni", "#loveWall", "#tqWall"].forEach(function (sel) { // arrastar com o rato
     var rail = $(sel), down = false, sx = 0, sl = 0;
     rail.addEventListener("mousedown", function (e) { down = true; dragMoved = false; sx = e.pageX; sl = rail.scrollLeft; });
     window.addEventListener("mouseup", function () { if (down) { down = false; rail.classList.remove("is-drag"); setTimeout(function () { dragMoved = false; }, 0); } });
@@ -341,7 +363,7 @@
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   if ("IntersectionObserver" in window && !reduced) {
-    $$(".sec-head, .svc__panel, .course__head, .course__alumni-head, .course__award, .founder__img, .founder__text, .visit__info, .visit__side, .gc, .playlist").forEach(function (el) { el.classList.add("reveal"); });
+    $$(".sec-head, .svc__panel, .course__head, .course__alumni-head, .story__img, .story__text, .steps, .tq__head, .feature, .learn__text, .bigcta__in, .visit__info, .visit__side, .gc, .playlist").forEach(function (el) { el.classList.add("reveal"); });
     var io = new IntersectionObserver(function (en) {
       en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("is-in"); io.unobserve(x.target); } });
     }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
@@ -353,7 +375,7 @@
         setTimeout(function () { el.classList.remove("stagger", "is-in"); Array.prototype.forEach.call(el.children, function (c) { c.style.removeProperty("--i"); }); }, 1700);
       });
     }, { threshold: 0.05, rootMargin: "0px 0px -30px 0px" });
-    $$(".course__grid, .course__facts, .alumni__rail, .love__wall, .studio__rail, .timeline, .visit__links, .visit__ratings").forEach(function (el) {
+    $$(".proof__in, .course__grid, .steps__list, .works, .alumni__rail, .tq__wall, .recog__grid, .series, .faq__list, .milestones, .love__wall, .studio__rail, .visit__links, .visit__ratings").forEach(function (el) {
       el.classList.add("stagger");
       Array.prototype.forEach.call(el.children, function (c, i) { c.style.setProperty("--i", Math.min(i, 6)); });
       io2.observe(el);
@@ -375,9 +397,9 @@
     var spy = new IntersectionObserver(function (en) {
       en.forEach(function (x) { if (x.isIntersecting) navLinks.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#" + x.target.id); }); });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    ["top", "precos", "curso", "avaliacoes", "clinica", "karolina", "contacto"].forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
+    ["top", "historia", "formacao", "resultados", "clinica", "avaliacoes", "contacto"].forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
   }
-  var bg = $(".manifesto__bg"), man = $(".manifesto");
+  var bg = $(".bigcta__bg"), man = $(".bigcta");
   if (bg && !reduced) {
     var ticking = false;
     window.addEventListener("scroll", function () {
@@ -411,6 +433,6 @@
   /* ---------- Arranque ---------- */
   $("#year").textContent = new Date().getFullYear();
   applyLang();
-  dots($("#gallery"), $("#galDots")); dots($("#alumni"), $("#alumniDots")); dots($("#loveWall"), $("#loveDots"));
+  dots($("#gallery"), $("#galDots")); dots($("#alumni"), $("#alumniDots")); dots($("#loveWall"), $("#loveDots")); dots($("#tqWall"), $("#tqDots"));
   requestAnimationFrame(function () { document.documentElement.classList.add("is-ready"); });
 })();
