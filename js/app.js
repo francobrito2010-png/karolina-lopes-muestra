@@ -165,6 +165,7 @@
     }).join("");
   }
   function renderAlumni() {
+    if (!$("#alumni")) return;
     $("#alumni").innerHTML = D.alumni.map(function (g, i) {
       return '<figure><button type="button" data-i="' + i + '"><img src="img/' + g[0] + '.webp" alt="' + esc(capOf(g)) + '" loading="lazy" width="600" height="800" draggable="false"></button><figcaption>' + esc(capOf(g)) + '</figcaption></figure>';
     }).join("");
@@ -198,6 +199,7 @@
     }).join("");
   }
   function renderSeries() {
+    if (!$("#series")) return;
     $("#series").innerHTML = D.series.map(function (s, i) {
       return '<a class="scard" href="' + esc(s.url) + '"' + EXT + '><span class="scard__img"><img src="img/' + s.img + '.webp" alt="' + esc(t("s" + (i + 1))) + '" loading="lazy" width="640" height="800" draggable="false"></span>' +
         '<span class="scard__b"><small>' + esc(t("sPart")) + ' ' + (i + 1) + '</small><b>' + esc(t("s" + (i + 1))) + '</b><em>' + esc(t("sOpen")) + ' →</em></span></a>';
@@ -209,7 +211,7 @@
   $("#gallery").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-i]"); if (!b || dragMoved) return; openLb(+b.getAttribute("data-i"), listOf(D.gallery));
   });
-  $("#alumni").addEventListener("click", function (e) {
+  if ($("#alumni")) $("#alumni").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-i]"); if (!b || dragMoved) return; openLb(+b.getAttribute("data-i"), listOf(D.alumni));
   });
   $("#lbClose").addEventListener("click", function () { closeLb(); });
@@ -222,7 +224,7 @@
     if (tx == null) return; var dx = e.changedTouches[0].clientX - tx; tx = null;
     if (Math.abs(dx) > 50) showLb(gi + (dx < 0 ? 1 : -1));
   });
-  ["#gallery", "#alumni", "#loveWall", "#tqWall"].forEach(function (sel) { // arrastar com o rato
+  ["#gallery", "#storyRail", "#loveWall", "#tqWall"].forEach(function (sel) { // arrastar com o rato
     var rail = $(sel), down = false, sx = 0, sl = 0;
     rail.addEventListener("mousedown", function (e) { down = true; dragMoved = false; sx = e.pageX; sl = rail.scrollLeft; });
     window.addEventListener("mouseup", function () { if (down) { down = false; rail.classList.remove("is-drag"); setTimeout(function () { dragMoved = false; }, 0); } });
@@ -363,7 +365,7 @@
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   if ("IntersectionObserver" in window && !reduced) {
-    $$(".sec-head, .svc__panel, .course__head, .course__alumni-head, .story__img, .story__text, .steps, .tq__head, .feature, .learn__text, .bigcta__in, .visit__info, .visit__side, .gc, .playlist").forEach(function (el) { el.classList.add("reveal"); });
+    $$(".sec-head, .svc__panel, .course__head, .course__alumni-head, .kh__photo, .kh__text, .kh__end, .steps, .tq__head, .feature, .learn__text, .bigcta__in, .visit__info, .visit__side, .gc, .playlist").forEach(function (el) { el.classList.add("reveal"); });
     var io = new IntersectionObserver(function (en) {
       en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("is-in"); io.unobserve(x.target); } });
     }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
@@ -375,7 +377,7 @@
         setTimeout(function () { el.classList.remove("stagger", "is-in"); Array.prototype.forEach.call(el.children, function (c) { c.style.removeProperty("--i"); }); }, 1700);
       });
     }, { threshold: 0.05, rootMargin: "0px 0px -30px 0px" });
-    $$(".proof__in, .course__grid, .steps__list, .works, .alumni__rail, .tq__wall, .recog__grid, .series, .faq__list, .milestones, .love__wall, .studio__rail, .visit__links, .visit__ratings").forEach(function (el) {
+    $$(".proof__in, .course__grid, .steps__list, .works, .kh__rail, .tq__wall, .faq__list, .love__wall, .studio__rail, .visit__links, .visit__ratings").forEach(function (el) {
       el.classList.add("stagger");
       Array.prototype.forEach.call(el.children, function (c, i) { c.style.setProperty("--i", Math.min(i, 6)); });
       io2.observe(el);
@@ -433,6 +435,6 @@
   /* ---------- Arranque ---------- */
   $("#year").textContent = new Date().getFullYear();
   applyLang();
-  dots($("#gallery"), $("#galDots")); dots($("#alumni"), $("#alumniDots")); dots($("#loveWall"), $("#loveDots")); dots($("#tqWall"), $("#tqDots"));
+  dots($("#gallery"), $("#galDots")); dots($("#storyRail"), $("#storyDots")); dots($("#loveWall"), $("#loveDots")); dots($("#tqWall"), $("#tqDots"));
   requestAnimationFrame(function () { document.documentElement.classList.add("is-ready"); });
 })();

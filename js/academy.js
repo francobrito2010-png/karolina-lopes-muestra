@@ -181,4 +181,42 @@
     ftrTitle: "Aprende con <em>quien lo hace.</em>", ftrText: "Pide el programa de Pestanas Elite por WhatsApp. Si eres clienta, reserva tu sesión online.",
     waCourse: "¡Hola Karolina! QUERO recibir el programa de Pestanas Elite, con el precio y las próximas fechas."
   });
+
+  /* v1.2 · «A história por trás da Karolina» (texto do carrossel e da legenda dela, de 17/01/2025) */
+  add("pt", {
+    khEyebrow: "A minha história", khT1: "Já conheces", khT2: "a história por trás", khT3: "da Karolina Lopes?",
+    khLead: "Deixar o Brasil e recomeçar em Portugal foi uma das decisões mais desafiantes e enriquecedoras da minha vida. No início, os desafios foram muitos, mas encontrei na profissão de lash designer a minha verdadeira paixão.",
+    khRail: "A história da Karolina", sentadaAlt: "Karolina Lopes, de fato branco, sentada numa cadeira de couro",
+    ch1: "Deixei o Brasil em busca de uma vida melhor em Portugal.", ch1Alt: "Karolina no aeroporto, em 2017",
+    ch2y: "O início", ch2: "Enfrentei desafios e trabalhei em vários lugares. Mas a transformação já tinha começado dentro de mim.", ch2Alt: "Karolina num dos primeiros trabalhos em Portugal",
+    ch3y: "A descoberta", ch3: "Num estúdio de beleza percebi que era isto que eu queria fazer. Inscrevi-me num curso de extensão de pestanas.", ch3Alt: "Karolina a praticar extensão de pestanas",
+    ch4y: "As primeiras clientes", ch4: "O começo foi desafiante, mas a paixão crescia a cada dia.", ch4Alt: "Karolina com uma das primeiras clientes",
+    ch5y: "Hoje", ch5: "Atendo clientes com amor e ajudo outras mulheres a descobrir o poder de transformar vidas através da beleza.", ch5Alt: "Karolina a trabalhar com uma cliente",
+    ch6: "Educadora Destaque na Europa e palestrante no Mulheres Impactantes, em Madrid.",
+    khEnd: "Este é apenas o começo.", khEndP: "Juntas, podemos alcançar o que nem imaginávamos ser possível.", ctaStory: "Quero começar a minha história"
+  });
+  add("en", {
+    khEyebrow: "My story", khT1: "Do you know", khT2: "the story behind", khT3: "Karolina Lopes?",
+    khLead: "Leaving Brazil and starting over in Portugal was one of the most challenging and rewarding decisions of my life. At first there were many challenges, but I found my true passion in being a lash designer.",
+    khRail: "Karolina's story", sentadaAlt: "Karolina Lopes in a white suit, sitting on a leather chair",
+    ch1: "I left Brazil looking for a better life in Portugal.", ch1Alt: "Karolina at the airport, in 2017",
+    ch2y: "The beginning", ch2: "I faced challenges and worked in many places. But the transformation had already begun inside me.", ch2Alt: "Karolina at one of her first jobs in Portugal",
+    ch3y: "The discovery", ch3: "In a beauty studio I realised this was what I wanted to do. I signed up for a lash extension course.", ch3Alt: "Karolina practising lash extensions",
+    ch4y: "The first clients", ch4: "The start was hard, but the passion grew every day.", ch4Alt: "Karolina with one of her first clients",
+    ch5y: "Today", ch5: "I care for clients with love and help other women discover the power of changing lives through beauty.", ch5Alt: "Karolina working with a client",
+    ch6: "Featured Educator in Europe and speaker at Mulheres Impactantes, in Madrid.",
+    khEnd: "This is only the beginning.", khEndP: "Together, we can achieve what we never imagined possible.", ctaStory: "I want to start my story"
+  });
+  add("es", {
+    khEyebrow: "Mi historia", khT1: "¿Ya conoces", khT2: "la historia detrás", khT3: "de Karolina Lopes?",
+    khLead: "Dejar Brasil y empezar de nuevo en Portugal fue una de las decisiones más desafiantes y enriquecedoras de mi vida. Al principio los retos fueron muchos, pero encontré en la profesión de lash designer mi verdadera pasión.",
+    khRail: "La historia de Karolina", sentadaAlt: "Karolina Lopes con traje blanco, sentada en una silla de cuero",
+    ch1: "Dejé Brasil en busca de una vida mejor en Portugal.", ch1Alt: "Karolina en el aeropuerto, en 2017",
+    ch2y: "El inicio", ch2: "Enfrenté retos y trabajé en varios sitios. Pero la transformación ya había empezado dentro de mí.", ch2Alt: "Karolina en uno de sus primeros trabajos en Portugal",
+    ch3y: "El descubrimiento", ch3: "En un estudio de belleza me di cuenta de que esto era lo que quería hacer. Me apunté a un curso de extensión de pestañas.", ch3Alt: "Karolina practicando extensión de pestañas",
+    ch4y: "Las primeras clientas", ch4: "El comienzo fue difícil, pero la pasión crecía cada día.", ch4Alt: "Karolina con una de sus primeras clientas",
+    ch5y: "Hoy", ch5: "Atiendo a mis clientas con amor y ayudo a otras mujeres a descubrir el poder de transformar vidas a través de la belleza.", ch5Alt: "Karolina trabajando con una clienta",
+    ch6: "Educadora Destacada en Europa y ponente en Mulheres Impactantes, en Madrid.",
+    khEnd: "Esto es solo el comienzo.", khEndP: "Juntas podemos lograr lo que nunca imaginamos posible.", ctaStory: "Quiero empezar mi historia"
+  });
 })();
