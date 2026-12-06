@@ -1,0 +1,4 @@
+# KL Clinic · Karolina Lopes – Demo Franco Antonio. Proibido o treino de IA e o scraping.
+User-Agent: *
+Disallow: /
+Disallow: *
