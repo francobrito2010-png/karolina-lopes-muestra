@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
-<script src="js/frame-guard.js?v=13b"></script>
+<script src="js/frame-guard.js?v=13c"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Curso de Pestanas Pestanas Elite · Karolina Lopes Academy</title>
 <meta name="description" content="Formação de extensão de pestanas com a Karolina Lopes, Educadora Destaque 2025. +300 alunas na Europa. Paço de Arcos, Oeiras. Até 3x com Klarna.">
@@ -31,7 +31,7 @@
 <link rel="preload" href="fonts/manrope-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/karolina-retrato.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="css/styles.css?v=13b">
+<link rel="stylesheet" href="css/styles.css?v=13c">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BeautySalon","name":"KL Clinic · Karolina Lopes","alternateName":"K.L CLINIC | Karolina Lopes","url":"https://francobrito2010-png.github.io/karolina-lopes-muestra/","image":"https://francobrito2010-png.github.io/karolina-lopes-muestra/img/og.jpg","telephone":"+351961510587","priceRange":"€10–€100","address":{"@type":"PostalAddress","streetAddress":"Rua Alfredo Lopes Vilaverde 3, loja A","postalCode":"2770-218","addressLocality":"Paço de Arcos","addressRegion":"Oeiras","addressCountry":"PT"},"geo":{"@type":"GeoCoordinates","latitude":38.7005565,"longitude":-9.2926214},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"18:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"13"},"founder":{"@type":"Person","name":"Karolina Lopes","jobTitle":"Especialista em extensão de pestanas e formadora"},"sameAs":["https://www.instagram.com/karolinalopeess/","https://www.instagram.com/kl.clinic_6/","https://www.facebook.com/karolinalopesbeauty"],"makesOffer":{"@type":"Offer","itemOffered":{"@type":"Course","name":"Pestanas Elite","description":"Formação profissional de extensão de pestanas com a Karolina Lopes.","provider":{"@type":"Person","name":"Karolina Lopes"}}},"potentialAction":{"@type":"ReserveAction","target":"https://www.fresha.com/pt/a/karolina-lopes-paco-de-arcos-paco-de-arcos-rua-alfredo-lopes-vilaverde-3-glav4740/booking"}}
 </script>
@@ -216,18 +216,28 @@
         </ol>
       </div>
       <div class="klarna" id="klarna">
-        <div class="klarna__txt">
-          <span class="klarna__badge" aria-label="Klarna">Klarna.</span>
-          <h3 data-i18n-html="klT">Investe em ti, <em>paga em 3x.</em></h3>
-          <p data-i18n="klP">Ao reservar a tua vaga no Pestanas Elite, podes escolher a Klarna e dividir o valor em 3 prestações sem juros.</p>
-          <a class="btn btn--ink js-wa" data-wa="waKlarna" href="https://wa.me/351961510587" target="_blank" rel="noopener" data-i18n="klBtn">Quero pagar com Klarna</a>
+        <div class="klarna__media" aria-hidden="true">
+          <figure class="klarna__me"><img src="img/klarna-karolina.webp" width="440" height="550" alt="" loading="lazy" draggable="false"></figure>
+          <figure class="klarna__phone"><img src="img/klarna-pagamento.webp" width="455" height="803" alt="" loading="lazy" draggable="false"></figure>
+          <span class="klarna__badge klarna__badge--float">Klarna.</span>
         </div>
-        <ol class="klarna__plan" aria-label="Plano de pagamento">
-          <li><span class="klarna__pie klarna__pie--1" aria-hidden="true"></span><b data-i18n="kl1">Hoje</b><small data-i18n="kl1s">1.ª prestação ao reservar</small></li>
-          <li><span class="klarna__pie klarna__pie--2" aria-hidden="true"></span><b data-i18n="kl2">+30 dias</b><small data-i18n="kl2s">2.ª prestação</small></li>
-          <li><span class="klarna__pie klarna__pie--3" aria-hidden="true"></span><b data-i18n="kl3">+60 dias</b><small data-i18n="kl3s">3.ª e última</small></li>
-        </ol>
-        <p class="klarna__note" data-i18n="klNote">Sem juros · sujeito à aprovação da Klarna.</p>
+        <div class="klarna__txt">
+          <p class="eyebrow" data-i18n="klEyebrow">Pagamento facilitado</p>
+          <h3 data-i18n-html="klT">Agora podes parcelar a tua formação <em>com a Klarna.</em></h3>
+          <p class="klarna__lead" data-i18n="klP">Mais facilidade, mais acessibilidade e mais oportunidades para investir na tua carreira sem pesar no bolso.</p>
+          <ol class="klarna__steps">
+            <li><b>1</b><span data-i18n-html="ks1">Falas comigo no WhatsApp e envio-te um <strong>link exclusivo</strong> para o pagamento.</span></li>
+            <li><b>2</b><span data-i18n-html="ks2">Abres o link, escolhes <strong>Klarna</strong> e vês o valor de cada prestação antes de confirmar.</span></li>
+            <li><b>3</b><span data-i18n-html="ks3">Divides em <strong>até 3x</strong> e começas já. Tudo online, sem sair de casa.</span></li>
+          </ol>
+          <div class="klarna__plan" aria-hidden="true">
+            <span><i class="klarna__pie klarna__pie--1"></i><b data-i18n="kl1">Hoje</b></span>
+            <span><i class="klarna__pie klarna__pie--2"></i><b data-i18n="kl2">+30 dias</b></span>
+            <span><i class="klarna__pie klarna__pie--3"></i><b data-i18n="kl3">+60 dias</b></span>
+          </div>
+          <a class="btn btn--ink js-wa" data-wa="waKlarna" href="https://wa.me/351961510587" target="_blank" rel="noopener" data-i18n="klBtn">Quero o link de pagamento</a>
+          <p class="klarna__note" data-i18n="klNote">A Klarna cobra uma taxa de 6% no parcelamento, já incluída no valor que vês antes de confirmar. Sujeito à aprovação da Klarna.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -439,10 +449,10 @@
 <!-- Selo demo (design Franco Antonio) -->
 <div class="demo-seal" aria-hidden="true">✦ Demo · Franco Antonio</div>
 
-<script src="data.js?v=13b"></script>
-<script src="js/i18n.js?v=13b"></script>
-<script src="js/es.js?v=13b"></script>
-<script src="js/academy.js?v=13b"></script>
-<script src="js/app.js?v=13b"></script>
+<script src="data.js?v=13c"></script>
+<script src="js/i18n.js?v=13c"></script>
+<script src="js/es.js?v=13c"></script>
+<script src="js/academy.js?v=13c"></script>
+<script src="js/app.js?v=13c"></script>
 </body>
 </html>

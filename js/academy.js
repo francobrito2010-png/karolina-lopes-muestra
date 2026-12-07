@@ -50,7 +50,7 @@
     faqEyebrow: "Dúvidas", faqTitle: "Perguntas <em>frequentes</em>",
     q1: "Preciso de experiência?", a1: "Não. O Pestanas Elite é para iniciantes e também para profissionais que se querem aperfeiçoar.",
     q2: "Quanto tempo dura?", a2: "Dois dias intensivos, presenciais, na KL Academy em Paço de Arcos.",
-    q3: "Quanto custa? Posso pagar a prestações?", a3: "O valor está no programa em PDF, que recebes pelo WhatsApp. Podes dividir o pagamento em até 3x com Klarna.",
+    q3: "Quanto custa? Posso pagar a prestações?", a3: "O valor está no programa em PDF, que recebes pelo WhatsApp. Podes dividir o pagamento em até 3x com Klarna (taxa de 6% da Klarna).",
     q4: "Recebo certificado?", a4: "Sim. No fim da formação recebes o certificado e ficas com a apostila Pestanas Elite.",
     q5: "Quando é a próxima turma?", a5: "As datas vêm no programa. Envia «QUERO» no WhatsApp e a Karolina responde com a próxima turma.",
     q6: "Onde é a formação?", a6: "Na KL Clinic · Academy: R. Alfredo Lopes Vilaverde 3, loja A, Paço de Arcos (Oeiras). Há estacionamento e transportes perto.",
@@ -234,14 +234,30 @@
     apWorks: "El trabajo de las alumnas", apMsgs: "Lo que dicen las alumnas", lvAluna: "Alumna",
     revEyebrow: "Opiniones reales", loveTitle: "Lo que dicen <em>clientas y alumnas</em>", revNote: "Reseñas de Google y mensajes de alumnas, sin cambios (en portugués)." });
 
-  /* v1.3 · Klarna */
-  add("pt", { pf2u: "dias", klT: "Investe em ti, <em>paga em 3x.</em>", klP: "Ao reservar a tua vaga no Pestanas Elite, podes escolher a Klarna e dividir o valor em 3 prestações sem juros.",
-    klBtn: "Quero pagar com Klarna", kl1: "Hoje", kl1s: "1.ª prestação ao reservar", kl2: "+30 dias", kl2s: "2.ª prestação", kl3: "+60 dias", kl3s: "3.ª e última",
-    klNote: "Sem juros · sujeito à aprovação da Klarna.", waKlarna: "Olá Karolina! Quero fazer o Pestanas Elite e pagar em 3x com a Klarna. Podes enviar-me o programa e as próximas datas?" });
-  add("en", { pf2u: "days", klT: "Invest in yourself, <em>pay in 3.</em>", klP: "When you book your place on Pestanas Elite, you can choose Klarna and split the price into 3 interest-free payments.",
-    klBtn: "I want to pay with Klarna", kl1: "Today", kl1s: "1st payment when booking", kl2: "+30 days", kl2s: "2nd payment", kl3: "+60 days", kl3s: "3rd and last",
-    klNote: "Interest-free · subject to Klarna approval.", waKlarna: "Hi Karolina! I'd like to do Pestanas Elite and pay in 3 with Klarna. Could you send me the programme and next dates?" });
-  add("es", { pf2u: "días", klT: "Invierte en ti, <em>paga en 3.</em>", klP: "Al reservar tu plaza en Pestanas Elite, puedes elegir Klarna y dividir el precio en 3 plazos sin intereses.",
-    klBtn: "Quiero pagar con Klarna", kl1: "Hoy", kl1s: "1.er plazo al reservar", kl2: "+30 días", kl2s: "2.º plazo", kl3: "+60 días", kl3s: "3.º y último",
-    klNote: "Sin intereses · sujeto a la aprobación de Klarna.", waKlarna: "¡Hola Karolina! Quiero hacer Pestanas Elite y pagar en 3 plazos con Klarna. ¿Me envías el programa y las próximas fechas?" });
+  /* v1.3 · plano Klarna */
+  add("pt", { kl1: "Hoje", kl2: "+30 dias", kl3: "+60 dias" });
+  add("en", { kl1: "Today", kl2: "+30 days", kl3: "+60 days" });
+  add("es", { kl1: "Hoy", kl2: "+30 días", kl3: "+60 días" });
+  /* v1.4 · Klarna (do post da Karolina de 25/02/2026: link exclusivo, até 3x, taxa de 6% da Klarna) */
+  add("pt", { klEyebrow: "Pagamento facilitado", klT: "Agora podes parcelar a tua formação <em>com a Klarna.</em>",
+    klP: "Mais facilidade, mais acessibilidade e mais oportunidades para investir na tua carreira sem pesar no bolso.",
+    ks1: "Falas comigo no WhatsApp e envio-te um <strong>link exclusivo</strong> para o pagamento.",
+    ks2: "Abres o link, escolhes <strong>Klarna</strong> e vês o valor de cada prestação antes de confirmar.",
+    ks3: "Divides em <strong>até 3x</strong> e começas já. Tudo online, sem sair de casa.",
+    klBtn: "Quero o link de pagamento", klNote: "A Klarna cobra uma taxa de 6% no parcelamento, já incluída no valor que vês antes de confirmar. Sujeito à aprovação da Klarna.",
+    waKlarna: "Olá Karolina! Quero fazer o Pestanas Elite e pagar com a Klarna. Podes enviar-me o link de pagamento e as próximas datas?" });
+  add("en", { klEyebrow: "Easy payment", klT: "You can now pay for your training <em>with Klarna.</em>",
+    klP: "More ease, more access and more chances to invest in your career without the strain.",
+    ks1: "Message me on WhatsApp and I'll send you an <strong>exclusive payment link</strong>.",
+    ks2: "Open the link, choose <strong>Klarna</strong> and see each instalment before you confirm.",
+    ks3: "Split it into <strong>up to 3 payments</strong> and start now. All online, from home.",
+    klBtn: "Send me the payment link", klNote: "Klarna charges a 6% fee on instalments, already included in the amount you see before confirming. Subject to Klarna approval.",
+    waKlarna: "Hi Karolina! I'd like to do Pestanas Elite and pay with Klarna. Could you send me the payment link and next dates?" });
+  add("es", { klEyebrow: "Pago fácil", klT: "Ahora puedes pagar tu formación a plazos <em>con Klarna.</em>",
+    klP: "Más facilidad, más accesibilidad y más oportunidades para invertir en tu carrera sin que pese en el bolsillo.",
+    ks1: "Me escribes por WhatsApp y te envío un <strong>link exclusivo</strong> para el pago.",
+    ks2: "Abres el link, eliges <strong>Klarna</strong> y ves el importe de cada plazo antes de confirmar.",
+    ks3: "Lo divides en <strong>hasta 3 plazos</strong> y empiezas ya. Todo online, sin salir de casa.",
+    klBtn: "Quiero el link de pago", klNote: "Klarna cobra una comisión del 6% al pagar a plazos, ya incluida en el importe que ves antes de confirmar. Sujeto a la aprobación de Klarna.",
+    waKlarna: "¡Hola Karolina! Quiero hacer Pestanas Elite y pagar con Klarna. ¿Me envías el link de pago y las próximas fechas?" });
 })();
