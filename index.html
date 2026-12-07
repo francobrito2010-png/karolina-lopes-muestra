@@ -51,7 +51,7 @@
 <header class="hdr" id="hdr">
   <nav class="hdr__nav" aria-label="Menu principal">
     <a href="#formacao" data-i18n="navCourse">Formação</a>
-    <a href="#resultados" data-i18n="navResults">Resultados</a>
+    <a href="#alunas" data-i18n="navAlunas">Alunas</a>
     <a href="#historia" data-i18n="navAbout">Sobre</a>
     <a href="#clinica" data-i18n="navClinic">Clínica</a>
   </nav>
@@ -73,7 +73,7 @@
   <p class="drawer__label" data-i18n="drawerAcademy">Academy</p>
   <nav aria-label="Menu">
     <a href="#formacao" data-i18n="navCourseLong">Formação Pestanas Elite</a>
-    <a href="#resultados" data-i18n="navResultsLong">Resultados das alunas</a>
+    <a href="#alunas" class="drawer__alunas"><span data-i18n="navAlunasLong">Zona das alunas</span> <small data-i18n="navAlunasSub">trabalhos e mensagens</small></a>
     <a href="#historia" data-i18n="navStory">A minha história</a>
     <a href="#faq" data-i18n="navFaq">Perguntas frequentes</a>
   </nav>
@@ -102,14 +102,14 @@
       <p class="hero__lead reveal"><span data-i18n="heroLead">«Mais do que ensinar uma técnica, eu preparo mulheres para atuar com segurança, confiança e profissionalismo.»</span> <small>— Karolina Lopes</small></p>
       <div class="hero__ctas reveal">
         <a class="btn btn--ink js-wa" data-wa="waCourse" href="https://wa.me/351961510587" target="_blank" rel="noopener"><span data-i18n="ctaProgram">Quero receber o programa</span></a>
-        <a class="btn btn--ghost" href="#resultados" data-i18n="heroCta2">Ver resultados das alunas</a>
+        <a class="btn btn--ghost" href="#alunas" data-i18n="heroCta2">Ver resultados das alunas</a>
       </div>
     </div>
     <div class="hero__media">
       <figure class="hero__main">
         <img src="img/karolina-retrato.webp" width="760" height="850" alt="Karolina Lopes, formadora e fundadora da KL Clinic · Academy" data-i18n-alt="founderAlt" fetchpriority="high" draggable="false">
       </figure>
-      <a class="hero__card" href="#resultados">
+      <a class="hero__card" href="#alunas">
         <img src="img/academy-hero.webp" width="900" height="1200" alt="Alunas certificadas no Pestanas Elite com a Karolina" data-i18n-alt="heroCardAlt" draggable="false">
         <span class="hero__who"><b data-i18n="heroWhoB">Turma Pestanas Elite</b><small data-i18n="heroWho">alunas certificadas</small></span>
       </a>
@@ -123,10 +123,10 @@
   <!-- NÚMEROS -->
   <section class="proof" aria-label="Pestanas Elite em números">
     <ul class="proof__in">
-      <li><b>+300</b><span data-i18n="pf1">alunas formadas na Europa</span></li>
-      <li><b data-i18n="pf2b">2 dias</b><span data-i18n="pf2">de formação intensiva e presencial</span></li>
-      <li><b>3x</b><span data-i18n="pf3">pagamento em até 3x com Klarna</span></li>
-      <li><b>5,0 ★</b><span data-i18n="pf4">no Google · 13 avaliações</span></li>
+      <li><b>+<span class="js-count" data-to="300">300</span></b><span data-i18n="pf1">alunas formadas na Europa</span><i class="proof__bar" aria-hidden="true"></i></li>
+      <li><b><span class="js-count" data-to="2">2</span> <span data-i18n="pf2u">dias</span></b><span data-i18n="pf2">de formação intensiva e presencial</span></li>
+      <li><a class="proof__link" href="#klarna"><b><span class="js-count" data-to="3">3</span>x</b><span data-i18n="pf3">pagamento em até 3x com Klarna</span></a></li>
+      <li><b><span class="js-count" data-to="5" data-dec="1">5,0</span> <span class="proof__star" aria-hidden="true">★</span></b><span data-i18n="pf4">no Google · 13 avaliações</span></li>
     </ul>
   </section>
 
@@ -215,27 +215,33 @@
           <li><b>4</b><span data-i18n="st4">Dois dias de formação e o teu certificado</span></li>
         </ol>
       </div>
+      <div class="klarna" id="klarna">
+        <div class="klarna__txt">
+          <span class="klarna__badge" aria-label="Klarna">Klarna.</span>
+          <h3 data-i18n-html="klT">Investe em ti, <em>paga em 3x.</em></h3>
+          <p data-i18n="klP">Ao reservar a tua vaga no Pestanas Elite, podes escolher a Klarna e dividir o valor em 3 prestações sem juros.</p>
+          <a class="btn btn--ink js-wa" data-wa="waKlarna" href="https://wa.me/351961510587" target="_blank" rel="noopener" data-i18n="klBtn">Quero pagar com Klarna</a>
+        </div>
+        <ol class="klarna__plan" aria-label="Plano de pagamento">
+          <li><span class="klarna__pie klarna__pie--1" aria-hidden="true"></span><b data-i18n="kl1">Hoje</b><small data-i18n="kl1s">1.ª prestação ao reservar</small></li>
+          <li><span class="klarna__pie klarna__pie--2" aria-hidden="true"></span><b data-i18n="kl2">+30 dias</b><small data-i18n="kl2s">2.ª prestação</small></li>
+          <li><span class="klarna__pie klarna__pie--3" aria-hidden="true"></span><b data-i18n="kl3">+60 dias</b><small data-i18n="kl3s">3.ª e última</small></li>
+        </ol>
+        <p class="klarna__note" data-i18n="klNote">Sem juros · sujeito à aprovação da Klarna.</p>
+      </div>
     </div>
   </section>
 
-  <!-- RESULTADOS DAS ALUNAS -->
-  <section class="results" id="resultados">
-    <header class="sec-head sec-head--split">
-      <div>
-        <p class="eyebrow" data-i18n="resEyebrow">Resultados reais</p>
-        <h2 class="sec-title" data-i18n-html="resTitle">O trabalho das <em>alunas.</em></h2>
-      </div>
-      <p class="sec-note" data-i18n="resNote">Pestanas feitas por alunas do Pestanas Elite, publicadas pela Karolina.</p>
+  <!-- O QUE DIZEM CLIENTES E ALUNAS -->
+  <section class="love" id="avaliacoes">
+    <header class="sec-head sec-head--center">
+      <p class="eyebrow" data-i18n="revEyebrow">Avaliações</p>
+      <h2 class="sec-title" data-i18n-html="loveTitle">O que dizem as <em>clientes</em></h2>
     </header>
-    <div class="works" id="works"></div>
-    <div class="tq">
-      <header class="tq__head">
-        <h3 data-i18n-html="tqTitle">O que dizem <em>as alunas</em></h3>
-        <p data-i18n="tqNote">Mensagens reais enviadas à Karolina depois da formação.</p>
-      </header>
-      <div class="tq__wall" id="tqWall" tabindex="0" aria-label="Mensagens de alunas"></div>
-      <div class="dots" id="tqDots" aria-hidden="true"></div>
-    </div>
+    <div class="love__score" id="loveScore"></div>
+    <div class="love__wall" id="loveWall" tabindex="0" aria-label="Avaliações"></div>
+    <div class="dots" id="loveDots" aria-hidden="true"></div>
+    <p class="love__note" data-i18n="revNote">Avaliações reais do Google, sem alterações.</p>
   </section>
 
   <!-- PERGUNTAS FREQUENTES -->
@@ -283,18 +289,6 @@
         <a class="btn btn--ghost js-wa" data-wa="waHelp" href="https://wa.me/351961510587" target="_blank" rel="noopener">WhatsApp</a>
       </div>
     </div>
-  </section>
-
-  <!-- AVALIAÇÕES -->
-  <section class="love" id="avaliacoes">
-    <header class="sec-head sec-head--center">
-      <p class="eyebrow" data-i18n="revEyebrow">Avaliações</p>
-      <h2 class="sec-title" data-i18n-html="loveTitle">O que dizem as <em>clientes</em></h2>
-    </header>
-    <div class="love__score" id="loveScore"></div>
-    <div class="love__wall" id="loveWall" tabindex="0" aria-label="Avaliações"></div>
-    <div class="dots" id="loveDots" aria-hidden="true"></div>
-    <p class="love__note" data-i18n="revNote">Avaliações reais do Google, sem alterações.</p>
   </section>
 
   <!-- A CLÍNICA -->
@@ -377,7 +371,7 @@
       <h3 data-i18n="ftrDiscover">Descobre</h3>
       <ul>
         <li><a href="#formacao" data-i18n="navCourseLong">Formação Pestanas Elite</a></li>
-        <li><a href="#resultados" data-i18n="navResultsLong">Resultados das alunas</a></li>
+        <li><a href="#alunas" data-i18n="navAlunasLong">Zona das alunas</a></li>
         <li><a href="#historia" data-i18n="navStory">A minha história</a></li>
         <li><a href="#faq" data-i18n="navFaq">Perguntas frequentes</a></li>
         <li><a href="#clinica" data-i18n="navPricesLong">Tratamentos &amp; preços</a></li>
@@ -416,6 +410,24 @@
   </div>
 </div>
 
+<!-- Zona das alunas (abre pelo menu) -->
+<div class="ap" id="alunas" hidden role="dialog" aria-modal="true" aria-labelledby="apTitle">
+  <div class="ap__bar">
+    <span class="logo" role="img" aria-label="Karolina Lopes Beauty"></span>
+    <button type="button" class="ap__x" id="apX" aria-label="Fechar" data-i18n-aria="close">×</button>
+  </div>
+  <div class="ap__in">
+    <p class="eyebrow">Pestanas Elite</p>
+    <h2 class="sec-title" id="apTitle" data-i18n-html="apTitle">Zona das <em>alunas</em></h2>
+    <p class="ap__lead" data-i18n="apLead">Trabalhos feitos por alunas do Pestanas Elite e mensagens que enviaram à Karolina depois da formação.</p>
+    <h3 class="ap__h" data-i18n="apWorks">O trabalho das alunas</h3>
+    <div class="works" id="works"></div>
+    <h3 class="ap__h" data-i18n="apMsgs">O que dizem as alunas</h3>
+    <div class="ap__msgs" id="tqWall"></div>
+    <a class="btn btn--ink ap__cta js-wa" data-wa="waCourse" href="https://wa.me/351961510587" target="_blank" rel="noopener" data-i18n="ctaQuero">Enviar «QUERO» no WhatsApp</a>
+  </div>
+</div>
+
 <!-- Lightbox -->
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto">
   <button class="lb__close" id="lbClose" aria-label="Fechar">×</button>
@@ -431,7 +443,6 @@
 <script src="js/i18n.js"></script>
 <script src="js/es.js"></script>
 <script src="js/academy.js"></script>
-<script src="js/paleta.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

@@ -219,4 +219,29 @@
     ch6: "Educadora Destacada en Europa y ponente en Mulheres Impactantes, en Madrid.",
     khEnd: "Esto es solo el comienzo.", khEndP: "Juntas podemos lograr lo que nunca imaginamos posible.", ctaStory: "Quiero empezar mi historia"
   });
+
+  /* v1.3 · Zona das alunas + opiniões juntas */
+  add("pt", { navAlunas: "Alunas", navAlunasLong: "Zona das alunas", navAlunasSub: "trabalhos e mensagens", heroCta2: "Ver a zona das alunas",
+    apTitle: "Zona das <em>alunas</em>", apLead: "Trabalhos feitos por alunas do Pestanas Elite e mensagens que enviaram à Karolina depois da formação.",
+    apWorks: "O trabalho das alunas", apMsgs: "O que dizem as alunas", lvAluna: "Aluna",
+    revEyebrow: "Opiniões reais", loveTitle: "O que dizem <em>clientes e alunas</em>", revNote: "Avaliações do Google e mensagens de alunas, sem alterações." });
+  add("en", { navAlunas: "Students", navAlunasLong: "Students' area", navAlunasSub: "work and messages", heroCta2: "See the students' area",
+    apTitle: "Students' <em>area</em>", apLead: "Work by Pestanas Elite students and messages they sent Karolina after the training (in Portuguese).",
+    apWorks: "Students' work", apMsgs: "What students say", lvAluna: "Student",
+    revEyebrow: "Real opinions", loveTitle: "What <em>clients and students</em> say", revNote: "Google reviews and student messages, unedited (in Portuguese)." });
+  add("es", { navAlunas: "Alumnas", navAlunasLong: "Zona de alumnas", navAlunasSub: "trabajos y mensajes", heroCta2: "Ver la zona de alumnas",
+    apTitle: "Zona de <em>alumnas</em>", apLead: "Trabajos hechos por alumnas de Pestanas Elite y mensajes que enviaron a Karolina después de la formación (en portugués).",
+    apWorks: "El trabajo de las alumnas", apMsgs: "Lo que dicen las alumnas", lvAluna: "Alumna",
+    revEyebrow: "Opiniones reales", loveTitle: "Lo que dicen <em>clientas y alumnas</em>", revNote: "Reseñas de Google y mensajes de alumnas, sin cambios (en portugués)." });
+
+  /* v1.3 · Klarna */
+  add("pt", { pf2u: "dias", klT: "Investe em ti, <em>paga em 3x.</em>", klP: "Ao reservar a tua vaga no Pestanas Elite, podes escolher a Klarna e dividir o valor em 3 prestações sem juros.",
+    klBtn: "Quero pagar com Klarna", kl1: "Hoje", kl1s: "1.ª prestação ao reservar", kl2: "+30 dias", kl2s: "2.ª prestação", kl3: "+60 dias", kl3s: "3.ª e última",
+    klNote: "Sem juros · sujeito à aprovação da Klarna.", waKlarna: "Olá Karolina! Quero fazer o Pestanas Elite e pagar em 3x com a Klarna. Podes enviar-me o programa e as próximas datas?" });
+  add("en", { pf2u: "days", klT: "Invest in yourself, <em>pay in 3.</em>", klP: "When you book your place on Pestanas Elite, you can choose Klarna and split the price into 3 interest-free payments.",
+    klBtn: "I want to pay with Klarna", kl1: "Today", kl1s: "1st payment when booking", kl2: "+30 days", kl2s: "2nd payment", kl3: "+60 days", kl3s: "3rd and last",
+    klNote: "Interest-free · subject to Klarna approval.", waKlarna: "Hi Karolina! I'd like to do Pestanas Elite and pay in 3 with Klarna. Could you send me the programme and next dates?" });
+  add("es", { pf2u: "días", klT: "Invierte en ti, <em>paga en 3.</em>", klP: "Al reservar tu plaza en Pestanas Elite, puedes elegir Klarna y dividir el precio en 3 plazos sin intereses.",
+    klBtn: "Quiero pagar con Klarna", kl1: "Hoy", kl1s: "1.er plazo al reservar", kl2: "+30 días", kl2s: "2.º plazo", kl3: "+60 días", kl3s: "3.º y último",
+    klNote: "Sin intereses · sujeto a la aprobación de Klarna.", waKlarna: "¡Hola Karolina! Quiero hacer Pestanas Elite y pagar en 3 plazos con Klarna. ¿Me envías el programa y las próximas fechas?" });
 })();

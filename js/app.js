@@ -224,7 +224,7 @@
     if (tx == null) return; var dx = e.changedTouches[0].clientX - tx; tx = null;
     if (Math.abs(dx) > 50) showLb(gi + (dx < 0 ? 1 : -1));
   });
-  ["#gallery", "#storyRail", "#loveWall", "#tqWall"].forEach(function (sel) { // arrastar com o rato
+  ["#gallery", "#storyRail", "#loveWall"].forEach(function (sel) { // arrastar com o rato
     var rail = $(sel), down = false, sx = 0, sl = 0;
     rail.addEventListener("mousedown", function (e) { down = true; dragMoved = false; sx = e.pageX; sl = rail.scrollLeft; });
     window.addEventListener("mouseup", function () { if (down) { down = false; rail.classList.remove("is-drag"); setTimeout(function () { dragMoved = false; }, 0); } });
@@ -245,11 +245,14 @@
     $("#loveScore").innerHTML = D.ratings.map(function (r) {
       return '<a href="' + esc(r.url) + '"' + EXT + '><b>' + score(r) + '</b><span class="stars" aria-hidden="true">★★★★★</span>' + esc(r.src) + ' · ' + r.count + ' ' + t("reviews") + '</a>';
     }).join("");
-    var out = [], ph = D.lovePhotos;
-    D.reviews.forEach(function (r, i) {
-      out.push('<figure class="lcard"><div class="lcard__q"><span class="mark" aria-hidden="true">“</span><blockquote lang="pt-PT">' + esc(r.text) + '</blockquote>' +
-        '<figcaption><span><b>' + esc(r.who) + '</b> · ' + esc(r.src) + '</span><span class="stars" aria-hidden="true">★★★★★</span></figcaption></div></figure>');
-      if (i % 3 === 1 && ph[(i - 1) / 3]) { var p = ph[(i - 1) / 3]; out.push('<figure class="lcard lcard--photo"><img src="img/' + p[0] + '.webp" alt="' + esc(capOf(p)) + '" loading="lazy" width="600" height="800" draggable="false"></figure>'); }
+    var out = [], rv = D.reviews.slice(0, 5), sq = [0, 3, 4].map(function (k) { return D.studentQuotes[k]; });
+    var card = function (q, who, aluna) {
+      return '<figure class="lcard' + (aluna ? ' lcard--aluna' : '') + '"><div class="lcard__q"><span class="mark" aria-hidden="true">“</span><blockquote lang="pt">' + esc(q) + '</blockquote>' +
+        '<figcaption><span>' + who + '</span>' + (aluna ? '<span class="lcard__tag">✦ ' + esc(t("lvAluna")) + '</span>' : '<span class="stars" aria-hidden="true">★★★★★</span>') + '</figcaption></div></figure>';
+    };
+    [0, "a0", 1, 2, "a1", 3, 4, "a2"].forEach(function (k) {
+      if (typeof k === "number") { var r = rv[k]; if (r) out.push(card(r.text, '<b>' + esc(r.who) + '</b> · ' + esc(r.src), false)); }
+      else out.push(card(sq[+k.slice(1)], '<b>Pestanas Elite</b>', true));
     });
     $("#loveWall").innerHTML = out.join("");
   }
@@ -359,6 +362,46 @@
   var onMq = function () { if (mq.matches && !drawer.hidden) setDrawer(false); };
   if (mq.addEventListener) mq.addEventListener("change", onMq); else mq.addListener(onMq);
 
+
+  /* ---------- Zona das alunas (painel aberto pelo menu) ---------- */
+  var ap = $("#alunas"), apLast = null;
+  function openAp() {
+    if (!ap.hidden) return; apLast = document.activeElement; ap.hidden = false; ap.scrollTop = 0; document.body.classList.add("no-scroll"); $("#apX").focus({ preventScroll: true });
+    try { history.pushState({ ap: 1 }, "", "#alunas"); } catch (e) {}
+  }
+  function closeAp(fromBack) {
+    if (ap.hidden) return; ap.hidden = true; document.body.classList.remove("no-scroll"); if (apLast) apLast.focus({ preventScroll: true });
+    if (fromBack !== true && history.state && history.state.ap) history.back();
+    else if (location.hash === "#alunas") { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href="#alunas"]'); if (!a) return; e.preventDefault(); setTimeout(openAp, 0);
+  });
+  $("#apX").addEventListener("click", function () { closeAp(); });
+  window.addEventListener("popstate", function () { if ($("#lb").hidden) closeAp(true); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && $("#lb").hidden && !ap.hidden) closeAp(); });
+  if (location.hash === "#alunas") openAp();
+
+
+  /* ---------- Números que crescem + gatilhos de animação ---------- */
+  function countUp(el) {
+    var to = +el.getAttribute("data-to"), dec = +(el.getAttribute("data-dec") || 0), t0 = null, dur = to > 50 ? 2200 : 1200;
+    var fmt = function (v) { return dec ? v.toFixed(dec).replace(".", ",") : String(Math.round(v)); };
+    if (reduced) { el.textContent = fmt(to); return; }
+    var step = function (ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(to * e); if (k < 1) requestAnimationFrame(step); };
+    el.textContent = fmt(0); requestAnimationFrame(step);
+  }
+  if ("IntersectionObserver" in window) {
+    $$(".js-count").forEach(function (el) { if (!reduced) el.textContent = el.getAttribute("data-dec") ? "0,0" : "0"; });
+    var ioC = new IntersectionObserver(function (en) {
+      en.forEach(function (x) {
+        if (!x.isIntersecting) return; ioC.unobserve(x.target); x.target.classList.add("is-on");
+        $$(".js-count", x.target).forEach(countUp);
+      });
+    }, { threshold: 0.35 });
+    $$(".proof, .klarna").forEach(function (el) { ioC.observe(el); });
+  } else { $$(".proof, .klarna").forEach(function (el) { el.classList.add("is-on"); }); }
+
   /* ---------- Cabeçalho, secção ativa, aparição e parallax ---------- */
   var hdr = $("#hdr");
   var onScroll = function () { hdr.classList.toggle("is-scrolled", window.scrollY > 10); };
@@ -377,7 +420,7 @@
         setTimeout(function () { el.classList.remove("stagger", "is-in"); Array.prototype.forEach.call(el.children, function (c) { c.style.removeProperty("--i"); }); }, 1700);
       });
     }, { threshold: 0.05, rootMargin: "0px 0px -30px 0px" });
-    $$(".proof__in, .course__grid, .steps__list, .works, .kh__rail, .tq__wall, .faq__list, .love__wall, .studio__rail, .visit__links, .visit__ratings").forEach(function (el) {
+    $$(".proof__in, .course__grid, .steps__list, .kh__rail, .faq__list, .love__wall, .studio__rail, .visit__links, .visit__ratings").forEach(function (el) {
       el.classList.add("stagger");
       Array.prototype.forEach.call(el.children, function (c, i) { c.style.setProperty("--i", Math.min(i, 6)); });
       io2.observe(el);
@@ -399,7 +442,7 @@
     var spy = new IntersectionObserver(function (en) {
       en.forEach(function (x) { if (x.isIntersecting) navLinks.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#" + x.target.id); }); });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    ["top", "historia", "formacao", "resultados", "clinica", "avaliacoes", "contacto"].forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
+    ["top", "historia", "formacao", "avaliacoes", "clinica", "contacto"].forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
   }
   var bg = $(".bigcta__bg"), man = $(".bigcta");
   if (bg && !reduced) {
@@ -435,6 +478,6 @@
   /* ---------- Arranque ---------- */
   $("#year").textContent = new Date().getFullYear();
   applyLang();
-  dots($("#gallery"), $("#galDots")); dots($("#storyRail"), $("#storyDots")); dots($("#loveWall"), $("#loveDots")); dots($("#tqWall"), $("#tqDots"));
+  dots($("#gallery"), $("#galDots")); dots($("#storyRail"), $("#storyDots")); dots($("#loveWall"), $("#loveDots"));
   requestAnimationFrame(function () { document.documentElement.classList.add("is-ready"); });
 })();
