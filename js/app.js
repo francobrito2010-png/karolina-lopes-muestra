@@ -346,6 +346,7 @@
     document.body.classList.toggle("no-scroll", open);
   }
   burger.addEventListener("click", function () { setDrawer(drawer.hidden); });
+  $("#drawerX").addEventListener("click", function () { setDrawer(false); burger.focus({ preventScroll: true }); });
   drawer.addEventListener("click", function (e) { if (e.target.closest("a") || e.target === drawer) setDrawer(false); });
   document.addEventListener("keydown", function (e) {
     if (!$("#lb").hidden) {
