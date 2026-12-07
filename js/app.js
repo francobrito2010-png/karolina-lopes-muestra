@@ -386,13 +386,13 @@
   /* ---------- Números que crescem + gatilhos de animação ---------- */
   function countUp(el) {
     var to = +el.getAttribute("data-to"), dec = +(el.getAttribute("data-dec") || 0), t0 = null, dur = to > 50 ? 2200 : 1200;
-    var fmt = function (v) { return dec ? v.toFixed(dec).replace(".", ",") : String(Math.round(v)); };
+    var pre = el.getAttribute("data-pre") || "", suf = el.getAttribute("data-suf") || "";
+    var fmt = function (v) { return pre + (dec ? v.toFixed(dec).replace(".", ",") : String(Math.round(v))) + suf; };
     if (reduced) { el.textContent = fmt(to); return; }
     var step = function (ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(to * e); if (k < 1) requestAnimationFrame(step); };
     el.textContent = fmt(0); requestAnimationFrame(step);
   }
   if ("IntersectionObserver" in window) {
-    $$(".js-count").forEach(function (el) { if (!reduced) el.textContent = el.getAttribute("data-dec") ? "0,0" : "0"; });
     var ioC = new IntersectionObserver(function (en) {
       en.forEach(function (x) {
         if (!x.isIntersecting) return; ioC.unobserve(x.target); x.target.classList.add("is-on");

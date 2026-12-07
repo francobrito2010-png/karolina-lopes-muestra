@@ -900,18 +900,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 
 /* ---------- v1.3 · movimento + Klarna ---------- */
-.proof__in li { position: relative; }
-.proof__link { display: flex; flex-direction: column; gap: 6px; color: inherit; }
-.proof__link:hover b { color: #fff; }
-.proof__in b { background: linear-gradient(100deg, var(--gold-2) 0%, var(--gold-2) 40%, #f3e3c4 50%, var(--gold-2) 60%, var(--gold-2) 100%); background-size: 250% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent; }
-.proof.is-on b { animation: shine 2.6s 1.4s var(--ease) both; }
-@keyframes shine { to { background-position: 0 0; } }
-.proof__in b span { font-size: inherit; line-height: inherit; opacity: 1; }
-.proof__in b span[data-i18n] { font-size: .55em; font-style: italic; }
-.proof__in .proof__star { font-size: .62em; vertical-align: .2em; }
-.proof__bar { display: block; height: 2px; margin-top: 6px; border-radius: 2px; background: rgba(255, 255, 255, .14); overflow: hidden; position: relative; }
-.proof__bar::after { content: ""; position: absolute; inset: 0; background: var(--gold-2); transform: scaleX(0); transform-origin: left; transition: transform 1.8s var(--ease); }
-.proof.is-on .proof__bar::after { transform: scaleX(1); }
 .hero__award { animation: floatY 6s ease-in-out infinite; }
 .hero__card { animation: floatY 7s 1.2s ease-in-out infinite; }
 @keyframes floatY { 50% { transform: translateY(-8px); } }
@@ -948,5 +936,4 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 @media (prefers-reduced-motion: reduce) {
   .hero__award, .hero__card, .kh__mono { animation: none; }
-  .proof__in b { color: var(--gold-2); background: none; }
 }
